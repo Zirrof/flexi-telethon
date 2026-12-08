@@ -12,7 +12,7 @@ const state = {
   mode: 'member',
   members: [],
   catalog: null,
-  memberId: 'reem',
+  memberId: 'khaled',
   account: null,
   tab: 'home',
   draft: null,
@@ -51,7 +51,7 @@ function topbar() {
     ${state.mode === 'member' ? `<div class="personas" role="group" aria-label="شخصيات العرض">${state.members.map((m) => `
       <button class="persona" data-action="persona" data-id="${m.id}" aria-pressed="${m.id === state.memberId}">
         <span class="avatar" style="background:${m.color || '#E9E3D6'}">${esc(m.name[0])}</span>
-        <span class="meta"><b>${esc(m.name)}</b><span>${esc(m.tagline)}</span></span>
+        <span class="meta"><b>${esc(m.name)}</b>${m.tagline ? `<span>${esc(m.tagline)}</span>` : ''}</span>
       </button>`).join('')}</div>` : ''}
     <div class="spacer"></div>
     <div class="clock" title="تاريخ العرض">
@@ -117,6 +117,7 @@ const set = (id, html) => { const el = document.getElementById(id); if (el) el.i
 function renderDraftQuote() {
   if (state.tab !== 'plan') return;
   for (const res of M.RES) set(`bp-${res}`, M.planServicePrice(state, res));
+  if (!state.draftSmsBundled) set('bp-sms', M.smsPrice(state));
   set('plan-summary', M.planSummary(state));
   set('plan-cta', M.planCta(state));
 }

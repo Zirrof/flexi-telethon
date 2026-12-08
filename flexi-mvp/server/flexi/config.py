@@ -10,6 +10,8 @@ change all of them from its console.
 
 CYCLE_DAYS = 28  # "4 weeks", the KSA prepaid standard
 DEMO_UNLIMITED_PRICE_H = 30000  # Temporary per-service price for unlimited plan options.
+# Local SMS in the plan: 0.10 SAR a message, the LOCAL_SMS rate in flexi_rates_v1.json.
+SMS_PRICE_H = 10
 
 # White-label: Flexi runs inside an operator's app and invoices carry the
 # operator's name. This operator is fictional, for the demo only.

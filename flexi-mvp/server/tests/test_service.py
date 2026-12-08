@@ -8,13 +8,14 @@ from datetime import datetime
 
 from flexi.api import serve
 from flexi.service import BadRequest, FlexiService, NotFound
+from tests.personas import PERSONAS
 
 NOW = datetime(2026, 12, 9, 10, 0, 0)
 
 
 class ServiceTest(unittest.TestCase):
     def setUp(self):
-        self.svc = FlexiService(":memory:", clock=lambda: NOW)
+        self.svc = FlexiService(":memory:", clock=lambda: NOW, personas=PERSONAS)
 
     def test_new_customer_gets_a_plan_sized_from_history(self):
         a = self.svc.account("reem")
@@ -105,27 +106,26 @@ class ServiceTest(unittest.TestCase):
                 action(spec, {"data_gb": "unl"})
             self.assertEqual(error.exception.code, "demo_only")
         self.assertEqual(self.svc.account("reem")["status"], "new")
-        demo = FlexiService(clock=lambda: NOW, demo=True)
+        demo = FlexiService(clock=lambda: NOW, demo=True, personas=PERSONAS)
         for options in ({"sms": 501}, {"sms": True}, {"local_min": 15}, {"unknown": "unl"}):
             with self.subTest(options=options), self.assertRaises(BadRequest):
                 demo.subscribe("reem", spec, options)
         self.assertEqual(demo.account("reem")["status"], "new")
 
-    def test_demo_subscription_keeps_allowances_and_only_prices_configured_items(self):
-        demo = FlexiService(clock=lambda: NOW, demo=True)
+    def test_demo_subscription_keeps_allowances_and_prices_sms_per_message(self):
+        demo = FlexiService(clock=lambda: NOW, demo=True, personas=PERSONAS)
         spec = {"data_gb": 21, "local_min": 200, "intl_min": 25}
         options = {"data_gb": "unl", "intl_min": "unl", "sms": 48}
         quote = demo.quote_plan(spec, options)["quote"]
         out = demo.subscribe("reem", spec, options)
         invoice = demo.invoice(out["invoice"]["number"])
-        self.assertEqual(invoice["total"], 624.0)
+        self.assertEqual(invoice["total"], 628.8)
         self.assertEqual(invoice["total"], quote["total"])
-        self.assertEqual(invoice["pending_lines"], quote["pending_lines"])
+        self.assertNotIn("pending_lines", invoice)
         self.assertEqual({line["id"]: line["amount"] for line in invoice["lines"]},
-                         {"local_min": 4, "data_gb": 300, "intl_min": 300, "flexi_fee": 20.0})
-        self.assertEqual([line["id"] for line in invoice["pending_lines"]], ["sms"])
+                         {"local_min": 4, "data_gb": 300, "intl_min": 300, "sms": 4.8, "flexi_fee": 20.0})
         self.assertEqual(out["account"]["subscription"]["spec"]["demo_options"], options)
-        self.assertTrue(out["account"]["invoices"][0]["pricing_pending"])
+        self.assertFalse(out["account"]["invoices"][0].get("pricing_pending"))
         demo.advance(27)
         data = demo.account("reem")["subscription"]["resources"][0]
         self.assertTrue(data["unlimited"])
@@ -133,10 +133,11 @@ class ServiceTest(unittest.TestCase):
         demo.advance(1)
         renewed = demo.account("reem")["subscription"]
         self.assertEqual(renewed["spec"]["demo_options"], options)
-        self.assertEqual(demo.invoices("reem")[0]["pending_lines"], invoice["pending_lines"])
+        self.assertEqual(demo.invoices("reem")[0]["total"], invoice["total"])
+        self.assertEqual(demo.set_next_plan("reem", spec, {"sms": 100})["quote"]["total"], 79.25)
 
     def test_demo_subscription_prices_each_unlimited_service(self):
-        demo = FlexiService(clock=lambda: NOW, demo=True)
+        demo = FlexiService(clock=lambda: NOW, demo=True, personas=PERSONAS)
         spec = {"data_gb": 21, "local_min": 200, "intl_min": 25}
         options = {key: "unl" for key in (*spec, "sms")}
         invoice = demo.subscribe("reem", spec, options)["invoice"]
@@ -144,6 +145,16 @@ class ServiceTest(unittest.TestCase):
         self.assertNotIn("pending_lines", invoice)
         self.assertEqual({item["id"] for item in invoice["lines"] if item["amount"] == 300}, set(options))
         self.assertEqual(demo.set_next_plan("reem", spec, {"sms": "unl"})["quote"]["total"], 369.25)
+
+    def test_demo_seeds_only_khaled_and_reseeds_an_old_cast(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "flexi.db")
+            FlexiService(path, clock=lambda: NOW, personas=PERSONAS).store.conn.close()
+            svc = FlexiService(path, clock=lambda: NOW, demo=True)
+            self.assertEqual([(m["id"], m["tagline"]) for m in svc.members()], [("khaled", "")])
+            self.assertEqual(svc.account("khaled")["status"], "active")
+            svc.store.conn.close()
 
     def test_failed_topup_changes_nothing(self):
         before = self.svc.account("khaled")
@@ -183,7 +194,7 @@ class ServiceTest(unittest.TestCase):
 class ApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.svc = FlexiService(":memory:")
+        cls.svc = FlexiService(":memory:", personas=PERSONAS)
         ready = threading.Event()
         holder = {}
 

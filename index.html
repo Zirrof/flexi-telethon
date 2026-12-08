@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexi · افتح الموقع</title>
+  <!-- Entry point: opens the Flexi demo at http://localhost:8000 once its server
+       is running. The site itself lives in flexi-mvp/web/. -->
+  <style>
+    :root { --sand: #F3EFE6; --paper: #FBF9F4; --ink: #16140F; --muted: #5E594E; --op: #1F6F5C; --gold: #F2B434; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "IBM Plex Sans Arabic", -apple-system, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink); line-height: 1.6;
+      background: radial-gradient(120% 90% at 50% 0%, #2A8570 0%, var(--op) 42%, #113F35 100%) fixed;
+    }
+    main { width: min(520px, 100%); background: var(--paper); border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6); }
+    h1 { margin: 0 0 4px; font-size: 26px; display: flex; align-items: center; gap: 10px; }
+    h1 i { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .status { padding: 12px 14px; border-radius: 14px; background: var(--sand); margin: 18px 0; font-weight: 600; }
+    .status.ok { background: #DDEFE3; color: #2F7D4F; }
+    a.btn { display: block; text-align: center; padding: 14px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; }
+    ol { margin: 0 0 18px; padding-inline-start: 20px; }
+    li { margin-bottom: 8px; }
+    code { background: var(--sand); padding: 2px 6px; border-radius: 6px; font-size: 13px; direction: ltr; unicode-bidi: embed; }
+    small { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><i></i>Flexi</h1>
+    <p>ابنِ باقتك: العرض التجريبي داخل تطبيق «واحة موبايل».</p>
+
+    <div class="status" id="status" role="status">نتأكد إن الموقع شغّال…</div>
+
+    <ol id="steps">
+      <li>شغّل الموقع بالدبل كلك على:
+        <br><b>ماك:</b> <bdi>«افتح الموقع - ماك.command»</bdi>
+        <br><b>ويندوز:</b> <bdi>«افتح الموقع - ويندوز.bat»</bdi> <small>(يحتاج Python مثبّت)</small></li>
+      <li>خلّ النافذة السوداء اللي تطلع مفتوحة طول العرض.</li>
+      <li>هذي الصفحة تنقلك للموقع تلقائياً أول ما يشتغل.</li>
+    </ol>
+
+    <a class="btn" href="http://localhost:8000/">افتح الموقع</a>
+    <p style="margin-top:14px"><small>أو من الطرفية: <code>cd flexi-mvp && python3 server/main.py</code> ثم افتح <code>http://localhost:8000</code></small></p>
+  </main>
+
+  <script>
+    const SITE = 'http://localhost:8000/';
+    const status = document.getElementById('status');
+    async function check() {
+      try {
+        await fetch(SITE + 'api/health', { mode: 'no-cors', cache: 'no-store' });
+        status.textContent = 'الموقع شغّال، ننقلك له الحين…';
+        status.className = 'status ok';
+        location.replace(SITE);
+      } catch {
+        status.textContent = 'الموقع مو شغّال للحين. شغّله بالخطوات تحت.';
+        setTimeout(check, 2000);
+      }
+    }
+    check();
+  </script>
+</body>
+</html>

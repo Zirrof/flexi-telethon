@@ -35,11 +35,11 @@ def quote(card, spec: dict) -> dict:
     lines = [item for item in base["lines"] if item["id"] not in options]
     fee = lines.pop()
     for key, label in LABELS.items():
-        if options.get(key) == UNL:
+        value = options.get(key)
+        if value == UNL:
             lines.append(line(key, label, "غير محدود", config.DEMO_UNLIMITED_PRICE_H))
+        elif key == "sms" and value:
+            lines.append(line(key, label, "{:,} رسالة".format(value), value * config.SMS_PRICE_H))
     lines.append(fee)
     subtotal = sum(item["amount_h"] for item in lines if item["id"] != "flexi_fee")
-    result = totals(lines, spec=dict(base["spec"], demo_options=options), plan_h=subtotal)
-    if "sms" in options and options["sms"] != UNL:
-        result["pending_lines"] = [{"id": "sms", "label": LABELS["sms"], "detail": "%d رسالة" % options["sms"]}]
-    return result
+    return totals(lines, spec=dict(base["spec"], demo_options=options), plan_h=subtotal)

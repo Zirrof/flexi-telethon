@@ -1,11 +1,10 @@
-"""Demo personas. Dates are relative to 'now' so the demo never goes stale.
+"""Demo persona. Dates are relative to 'now' so the demo never goes stale.
 
-  reem   - student, new customer: builds her first plan from her 3-month
-           history, then (after the "two weeks later" jump) runs low on data
-           and tops up. The main stage story.
-  khaled - calls his family in Egypt daily; on day 18 his international
-           minutes are about to run out. Has an invoice history.
-  fahad  - light user (WhatsApp and calls): a small plan, mid-cycle.
+  khaled - heavy caller (local and international) on his third cycle; on day
+           18 his international minutes are about to run out. Has an invoice
+           history. Shown by name only.
+
+The tests seed more personas (tests/personas.py) through FlexiService(personas=...).
 """
 from __future__ import annotations
 
@@ -18,21 +17,7 @@ MONTHS = ["سبتمبر", "أكتوبر", "نوفمبر"]
 
 PERSONAS = [
     {
-        "id": "reem", "name": "ريم", "tagline": "طالبة، أول مرة تبني باقتها", "phone": "05X XXX 4821",
-        "profile": {
-            "color": "#FBE7B5",
-            "history": [
-                {"data_gb": 17.0, "local_min": 150, "intl_min": 0},
-                {"data_gb": 19.5, "local_min": 180, "intl_min": 0},
-                {"data_gb": 20.5, "local_min": 170, "intl_min": 0},
-            ],
-            # Exam season: she streams lectures, so this cycle runs hotter than her history.
-            "pace": {"data_gb": 0.85, "local_min": 7, "intl_min": 0},
-        },
-        "plan": None,
-    },
-    {
-        "id": "khaled", "name": "خالد", "tagline": "يتصل بأهله في مصر كل يوم", "phone": "05X XXX 1907",
+        "id": "khaled", "name": "خالد", "tagline": "", "phone": "05X XXX 1907",
         "profile": {
             "color": "#DDEFE3",
             "history": [
@@ -45,20 +30,6 @@ PERSONAS = [
         "plan": {"spec": {"data_gb": 10, "local_min": 600, "intl_min": 150},
                  "cycle_no": 3, "day": 18, "past_topups": [{"cycle": 2, "day": 22, "spec": {"intl_min": 50}}]},
     },
-    {
-        "id": "fahad", "name": "فهد", "tagline": "واتساب ومكالمات بس", "phone": "05X XXX 6310",
-        "profile": {
-            "color": "#F6DCD6",
-            "history": [
-                {"data_gb": 2.1, "local_min": 110, "intl_min": 0},
-                {"data_gb": 2.4, "local_min": 130, "intl_min": 0},
-                {"data_gb": 2.0, "local_min": 120, "intl_min": 0},
-            ],
-            "pace": {"data_gb": 0.08, "local_min": 4.5, "intl_min": 0},
-        },
-        "plan": {"spec": {"data_gb": 3, "local_min": 150, "intl_min": 0},
-                 "cycle_no": 1, "day": 9, "past_topups": []},
-    },
 ]
 
 
@@ -68,7 +39,7 @@ def seed(svc) -> None:
     today = now.date()
     card = svc.card()
     days = config.CYCLE_DAYS
-    for i, p in enumerate(PERSONAS):
+    for i, p in enumerate(svc.personas):
         profile = dict(p["profile"], history=[dict(h, month=MONTHS[k]) for k, h in enumerate(p["profile"]["history"])])
         member = {"id": p["id"], "name": p["name"], "tagline": p["tagline"], "phone": p["phone"],
                   "profile": profile, "sort": i}

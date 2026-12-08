@@ -402,10 +402,19 @@ function smsRow(s) {
   return `
   <div class="b-row">
     <div class="b-top"><span class="b-name">${icon('sms')} الرسائل المحلية</span>
-      ${s.draftSmsBundled ? '' : `<span class="b-price">${s.draftUnlimited.sms ? planServicePrice(s, 'sms') : PRICING_PENDING}</span>`}</div>
+      ${s.draftSmsBundled ? '' : `<span class="b-price num" id="bp-sms">${smsPrice(s)}</span>`}</div>
     ${planQuantityControls(s, 'sms', 'الرسائل المحلية', range, s.draftSms)}
-    <div class="range-ends"><span class="num">${range.min}</span><span class="num">${int(range.max)}</span></div>
+    <div class="range-ends"><span class="num">${range.min}</span><span>${money(smsRate(s))} للرسالة</span><span class="num">${int(range.max)}</span></div>
   </div>`;
+}
+
+function smsRate(s) {
+  return (s.catalog.sms_price_h ?? 0) / 100;
+}
+
+export function smsPrice(s) {
+  if (s.draftUnlimited.sms) return planServicePrice(s, 'sms');
+  return sar(Math.round(s.draftSms * (s.catalog.sms_price_h ?? 0)) / 100);
 }
 
 export function planDemoOptions(s) {
@@ -430,17 +439,18 @@ function planPreview(s) {
   if (rate === undefined) return null;
   const lines = q.lines.filter((l) => !Object.hasOwn(options, l.id));
   const fee = lines.pop();
-  for (const res of Object.keys(options)) {
-    if (options[res] !== UNL) continue;
+  for (const res of [...RES, 'sms']) {
     const label = res === 'sms' ? 'الرسائل المحلية' : s.catalog.resources[res].name;
-    lines.push({ id: res, label, detail: 'غير محدود', amount_h: rate, amount: rate / 100 });
+    if (options[res] === UNL) {
+      lines.push({ id: res, label, detail: 'غير محدود', amount_h: rate, amount: rate / 100 });
+    } else if (res === 'sms' && options.sms) {
+      const amount_h = options.sms * (s.catalog.sms_price_h ?? 0);
+      lines.push({ id: res, label, detail: `${int(options.sms)} رسالة`, amount_h, amount: amount_h / 100 });
+    }
   }
   lines.push(fee);
-  const pending_lines = typeof options.sms === 'number'
-    ? [{ label: 'الرسائل المحلية', detail: `${int(options.sms)} رسالة` }]
-    : [];
   const total = lines.reduce((sum, l) => sum + l.amount_h, 0) / 100;
-  return { ...q, lines, total, pending_lines };
+  return { ...q, lines, total, pending_lines: [] };
 }
 
 export function planSummary(s) {
@@ -459,7 +469,7 @@ function sameSpec(a, b) {
 
 export function canSavePlan(s) {
   const options = planDemoOptions(s);
-  return s.draftQ && !s.busy && (!options || s.catalog.demo_subscription) && typeof options?.sms !== 'number';
+  return s.draftQ && !s.busy && (!options || s.catalog.demo_subscription);
 }
 
 export function planCta(s) {

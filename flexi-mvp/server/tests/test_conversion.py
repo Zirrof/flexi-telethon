@@ -9,6 +9,7 @@ import unittest
 
 from flexi import conversion, config
 from flexi.service import BadRequest, FlexiService
+from tests.personas import PERSONAS
 
 
 FIXTURES = Path(__file__).with_name("conversion_fixtures")
@@ -67,7 +68,7 @@ class CalculatorTest(unittest.TestCase):
 
 class ConversionTest(unittest.TestCase):
     def setUp(self):
-        self.svc = FlexiService(clock=lambda: NOW)
+        self.svc = FlexiService(clock=lambda: NOW, personas=PERSONAS)
         self.svc.subscribe("reem", SPEC)
         self.body = {"sourceId": "DATA_GENERAL", "targetId": "LOCAL_MIN", "units": 10000}
 
@@ -164,13 +165,13 @@ class ConversionTest(unittest.TestCase):
     def test_fee_update_preserves_other_prices_custom_overrides_and_paid_invoices(self):
         with TemporaryDirectory() as tmp:
             path = str(Path(tmp) / "flexi.db")
-            old = FlexiService(path, clock=lambda: NOW)
+            old = FlexiService(path, clock=lambda: NOW, personas=PERSONAS)
             legacy = dict(config.RATE_CARD, flexi_fee=575, topup_fee=625)
             old.store.put_setting("rate_card", legacy)
             old.store.put_setting("fee_defaults_v8", False)
             paid = old.subscribe("reem", SPEC)["invoice"]
             old.store.conn.close()
-            svc = FlexiService(path, clock=lambda: NOW)
+            svc = FlexiService(path, clock=lambda: NOW, personas=PERSONAS)
             with closing(svc.store.conn):
                 self.assertEqual(svc.card().raw, dict(legacy, flexi_fee=2000))
                 self.assertEqual(svc.invoice(paid["number"]), paid)

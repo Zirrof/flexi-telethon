@@ -114,6 +114,11 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 
 /* ---------- stage (customer mode): the phone, on its own ---------- */
 .stage { display: grid; justify-content: center; padding: 24px 24px 48px; }
+/* A dark backdrop in the operator's colour, so the cream phone screen stands out
+   (also on a washed-out projector). */
+body:has(.stage) { background: radial-gradient(120% 90% at 50% 0%, #2A8570 0%, var(--op) 42%, #113F35 100%) fixed; }
+body:has(.stage) .topbar { background: var(--sand-100); }
+.stage .phone { box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 1.5px #3a362d; }
 
 /* ---------- phone ---------- */
 .phone {

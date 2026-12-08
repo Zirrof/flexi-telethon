@@ -78,12 +78,15 @@ def _set(d, path, value):
 
 class FlexiService:
     def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], datetime]] = None, *,
-                 demo: bool = False):
+                 demo: bool = False, personas: Optional[list] = None):
+        from .seed import PERSONAS
         self.store = Store(db_path)
         self.lock = threading.RLock()
         self.clock = clock or datetime.now
         self.demo = demo
-        if not self.store.members():
+        self.personas = personas if personas is not None else PERSONAS
+        # Re-seed an empty database, or one seeded with a different cast of personas.
+        if [m["id"] for m in self.store.members()] != [m["id"] for m in self.personas]:
             self.reset()
         self._migrate_fees()
 
@@ -134,6 +137,7 @@ class FlexiService:
         })
         if self.demo:
             out["demo_unlimited_price_h"] = config.DEMO_UNLIMITED_PRICE_H
+            out["sms_price_h"] = config.SMS_PRICE_H
         return out
 
     def members(self) -> List[dict]:
