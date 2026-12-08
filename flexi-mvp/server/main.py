@@ -18,7 +18,7 @@ def main() -> None:
                         help="SQLite file (use :memory: for a throwaway demo)")
     args = parser.parse_args()
 
-    svc = FlexiService(args.db)
+    svc = FlexiService(args.db, demo=True)
     web = os.path.join(os.path.dirname(HERE), "web")
     print("Flexi is running:  http://localhost:%d" % args.port)
     print("Reset the demo any time from the top bar, or POST /api/demo/reset")

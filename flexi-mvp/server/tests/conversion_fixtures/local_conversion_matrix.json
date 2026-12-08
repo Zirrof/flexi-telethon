@@ -1,0 +1,61 @@
+{
+  "tariffVersion": "flexi-telecom-all-services-topup-v8",
+  "matrix": {
+    "DATA_GENERAL": {
+      "DATA_SOCIAL": {
+        "numerator": "1905111",
+        "denominator": "1255304"
+      },
+      "LOCAL_MIN": {
+        "numerator": "423358",
+        "denominator": "30705"
+      },
+      "LOCAL_SMS": {
+        "numerator": "211679",
+        "denominator": "13800"
+      }
+    },
+    "DATA_SOCIAL": {
+      "DATA_GENERAL": {
+        "numerator": "2981347",
+        "denominator": "5013450"
+      },
+      "LOCAL_MIN": {
+        "numerator": "11925388",
+        "denominator": "1381725"
+      },
+      "LOCAL_SMS": {
+        "numerator": "2981347",
+        "denominator": "310500"
+      }
+    },
+    "LOCAL_MIN": {
+      "DATA_GENERAL": {
+        "numerator": "116679",
+        "denominator": "1782560"
+      },
+      "DATA_SOCIAL": {
+        "numerator": "1050111",
+        "denominator": "10042432"
+      },
+      "LOCAL_SMS": {
+        "numerator": "1691",
+        "denominator": "1600"
+      }
+    },
+    "LOCAL_SMS": {
+      "DATA_GENERAL": {
+        "numerator": "1311",
+        "denominator": "22282"
+      },
+      "DATA_SOCIAL": {
+        "numerator": "58995",
+        "denominator": "627652"
+      },
+      "LOCAL_MIN": {
+        "numerator": "76",
+        "denominator": "89"
+      }
+    }
+  }
+}

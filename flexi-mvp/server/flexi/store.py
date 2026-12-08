@@ -13,6 +13,8 @@ import sqlite3
 from contextlib import contextmanager
 from typing import Iterator, List, Optional
 
+from .conversion import INITIAL_VERSION
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
@@ -35,7 +37,8 @@ CREATE TABLE IF NOT EXISTS subscriptions (
     cycle_days  INTEGER NOT NULL,
     used        TEXT NOT NULL,
     added       TEXT NOT NULL,
-    started_at  TEXT NOT NULL
+    started_at  TEXT NOT NULL,
+    conversion_tariff TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS invoices (
     id        INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,6 +50,14 @@ CREATE TABLE IF NOT EXISTS invoices (
     data      TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS invoices_member ON invoices(member_id, issued_at);
+CREATE TABLE IF NOT EXISTS conversion_quotes (
+    id        TEXT PRIMARY KEY,
+    member_id TEXT NOT NULL REFERENCES members(id),
+    cycle_no  INTEGER NOT NULL,
+    data      TEXT NOT NULL,
+    confirmed INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS conversion_cycle ON conversion_quotes(member_id, cycle_no, confirmed);
 """
 
 JSON_COLS = {"profile", "spec", "next_spec", "used", "added", "data"}
@@ -66,6 +77,13 @@ class Store:
         if "lots" in old or "allowances" in old or "transactions" in old:
             for t in ("transactions", "lots", "allowances", "invoices", "subscriptions", "members", "settings"):
                 self.conn.execute("DROP TABLE IF EXISTS %s" % t)
+        elif "subscriptions" in old:
+            columns = {row["name"] for row in self.conn.execute("PRAGMA table_info(subscriptions)")}
+            if "conversion_tariff" not in columns:
+                with self.transaction():
+                    self.conn.execute("ALTER TABLE subscriptions ADD COLUMN conversion_tariff TEXT NOT NULL DEFAULT ''")
+                    # Existing prototype cycles predate the first conversion tariff.
+                    self.conn.execute("UPDATE subscriptions SET conversion_tariff = ?", (INITIAL_VERSION,))
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
@@ -79,7 +97,7 @@ class Store:
             self.conn.execute("COMMIT")
 
     def wipe(self) -> None:
-        for table in ("invoices", "subscriptions", "members", "settings"):
+        for table in ("conversion_quotes", "invoices", "subscriptions", "members", "settings"):
             self.conn.execute("DELETE FROM %s" % table)
         if self.conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'sqlite_sequence'").fetchone():
             self.conn.execute("DELETE FROM sqlite_sequence")
@@ -126,13 +144,34 @@ class Store:
     def put_subscription(self, s: dict) -> None:
         self.conn.execute(
             "INSERT INTO subscriptions(member_id, spec, next_spec, cycle_no, cycle_start, cycle_days, used, added, "
-            "started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET "
+            "started_at, conversion_tariff) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET "
             "spec = excluded.spec, next_spec = excluded.next_spec, cycle_no = excluded.cycle_no, "
             "cycle_start = excluded.cycle_start, cycle_days = excluded.cycle_days, used = excluded.used, "
-            "added = excluded.added",
+            "added = excluded.added, conversion_tariff = excluded.conversion_tariff",
             (s["member_id"], json.dumps(s["spec"]), json.dumps(s["next_spec"]) if s.get("next_spec") else None,
              s["cycle_no"], s["cycle_start"], s["cycle_days"], json.dumps(s["used"]), json.dumps(s["added"]),
-             s["started_at"]))
+             s["started_at"], s["conversion_tariff"]))
+
+    def add_conversion_quote(self, quote_id, member_id, cycle_no, quote):
+        self.conn.execute("INSERT INTO conversion_quotes(id, member_id, cycle_no, data) VALUES (?, ?, ?, ?)",
+                          (quote_id, member_id, cycle_no, json.dumps(quote, ensure_ascii=False)))
+
+    def conversion_quote(self, quote_id, member_id):
+        return self._row(self.conn.execute("SELECT * FROM conversion_quotes WHERE id = ? AND member_id = ?",
+                                           (quote_id, member_id)).fetchone())
+
+    def confirm_conversion(self, quote_id):
+        self.conn.execute("UPDATE conversion_quotes SET confirmed = 1 WHERE id = ?", (quote_id,))
+
+    def conversions(self, member_id, cycle_no):
+        rows = self.conn.execute("SELECT data FROM conversion_quotes WHERE member_id = ? AND cycle_no = ? AND confirmed = 1",
+                                 (member_id, cycle_no))
+        return [json.loads(row["data"]) for row in rows]
+
+    def has_cycle_payment(self, member_id, cycle_no):
+        return bool(self.conn.execute(
+            "SELECT 1 FROM invoices WHERE member_id = ? AND cycle_no = ? AND kind IN ('subscription', 'renewal')",
+            (member_id, cycle_no)).fetchone())
 
     # -- invoices --------------------------------------------------------------------
     def next_invoice_id(self) -> int:

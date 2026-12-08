@@ -37,7 +37,7 @@ def economics(quote: dict) -> dict:
 def build(number: str, kind: str, member: dict, quote: dict, issued_at: datetime,
           cycle_no: int, period: Optional[dict] = None) -> dict:
     op = config.OPERATOR
-    return {
+    invoice = {
         "number": number,
         "kind": kind,
         "kind_label": KINDS[kind],
@@ -53,3 +53,6 @@ def build(number: str, kind: str, member: dict, quote: dict, issued_at: datetime
         "economics": economics(quote),
         "spec": quote["spec"],
     }
+    if quote.get("pending_lines"):
+        invoice["pending_lines"] = quote["pending_lines"]
+    return invoice

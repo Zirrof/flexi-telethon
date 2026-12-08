@@ -13,7 +13,8 @@ import math
 from datetime import date
 from typing import Dict, List, Optional
 
-from . import config
+from . import config, demo_plan
+from .conversion import fraction
 from .pricing import CARD_KEY, RESOURCES, UNL, RateCard, days_ar, qty_text
 
 NAMES = {"data_gb": "بياناتك", "local_min": "دقائقك المحلية", "intl_min": "دقائقك الدولية"}
@@ -65,20 +66,21 @@ def cycle_position(sub: dict, today: date) -> dict:
             "days_left": total - elapsed}
 
 
-def project(sub: dict, today: date) -> Dict[str, dict]:
+def project(sub: dict, today: date, adjustments=None) -> Dict[str, dict]:
     pos = cycle_position(sub, today)
     out = {}
     for res in RESOURCES:
         inc = sub["spec"][res]
-        used = float(sub["used"].get(res, 0))
+        used = float(fraction(sub["used"].get(res, 0)))
         added = sub["added"].get(res, 0)
-        if added == UNL:  # unlimited data bought as a top-up, until renewal
-            out[res] = {"unlimited": True, "included": inc, "added": UNL, "available": None,
+        unlimited_in_plan = demo_plan.unlimited(sub["spec"], res)
+        if added == UNL or unlimited_in_plan:
+            out[res] = {"unlimited": True, "included": UNL if unlimited_in_plan else inc, "added": added, "available": None,
                         "used": round(used, 2), "remaining": None, "daily": None,
                         "projected": None, "shortfall": 0, "runs_out_in": None}
             continue
         added = int(added)
-        available = inc + added
+        available = inc + added + (float(adjustments.get(res, 0)) if adjustments else 0)
         remaining = max(0.0, available - used)
         daily = used / pos["elapsed"] if pos["elapsed"] else 0.0
         projected = used + daily * pos["days_left"]
@@ -154,8 +156,8 @@ def resize_suggestion(card: RateCard, sub: dict, proj: Dict[str, dict], pos: dic
                 changes.append(res)
     if not changes or nxt == base:
         return None
-    now_price = card.price_plan(current)["total"]
-    new_price = card.price_plan(nxt)["total"]
+    now_price = demo_plan.quote(card, current)["total"]
+    new_price = demo_plan.quote(card, nxt)["total"]
     diff = round(new_price - now_price, 2)
     what = "، ".join("%s %s" % ({"data_gb": "البيانات", "local_min": "الدقائق المحلية",
                                    "intl_min": "الدقائق الدولية"}[r], qty_text(r, nxt[r])) for r in changes)

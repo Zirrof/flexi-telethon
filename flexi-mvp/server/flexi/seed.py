@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from . import config
+from . import config, conversion
 from .pricing import RESOURCES
 
 MONTHS = ["سبتمبر", "أكتوبر", "نوفمبر"]
@@ -99,5 +99,6 @@ def seed(svc) -> None:
             "member_id": p["id"], "spec": q["spec"], "next_spec": None, "cycle_no": plan["cycle_no"],
             "cycle_start": current_start.isoformat(), "cycle_days": days, "used": used,
             "added": {r: 0 for r in RESOURCES}, "started_at": at(first_start).isoformat(),
+            "conversion_tariff": conversion.TARIFF["version"],
         })
     store.put_setting("clock_offset_days", 0)

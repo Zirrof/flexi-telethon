@@ -1,0 +1,2090 @@
+{
+  "DATA_GENERAL_to_DATA_SOCIAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "DATA_SOCIAL",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "15.176000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "1.010711755233",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.338561597424",
+    "customerRoundingCreditSAR": "0.000496373591",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "15.176491112910",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "1897",
+        "denominator": "125"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "297663961",
+        "denominator": "19406250"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "38531",
+        "denominator": "77625000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_multi_provider_residual_allocation",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_GENERAL_to_LOCAL_MIN": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "LOCAL_MIN",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "137.866666666667",
+    "targetUnit": "minute",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "0.111250000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.337666666667",
+    "customerRoundingCreditSAR": "0.001391304348",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "137.879172773164",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "2068",
+        "denominator": "15"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "46013",
+        "denominator": "3000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "4",
+        "denominator": "2875"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "سعر مرجعي مشتق من عينة تجزئة",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": false,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_GENERAL_to_LOCAL_SMS": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "LOCAL_SMS",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "153.000000000000",
+    "targetUnit": "sms_segment",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "0.100000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.300000000000",
+    "customerRoundingCreditSAR": "0.039057971014",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "153.390579710145",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "153",
+        "denominator": "1"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "153",
+        "denominator": "10"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "539",
+        "denominator": "13800"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_single_provider_monthly_bundle_proxy",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_GENERAL_to_INTL_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "EG",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "12.266666666667",
+    "targetUnit": "minute",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "1.250000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.333333333333",
+    "customerRoundingCreditSAR": "0.005724637681",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "12.271246376812",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "184",
+        "denominator": "15"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "46",
+        "denominator": "3"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "79",
+        "denominator": "13800"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_GENERAL_to_INTL_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "ID",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "8.166666666667",
+    "targetUnit": "minute",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "1.875000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.312500000000",
+    "customerRoundingCreditSAR": "0.026557971014",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "8.180830917874",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "49",
+        "denominator": "6"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "245",
+        "denominator": "16"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "733",
+        "denominator": "27600"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_GENERAL_to_INTL_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "GB",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "6.133333333333",
+    "targetUnit": "minute",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "2.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.333333333333",
+    "customerRoundingCreditSAR": "0.005724637681",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "6.135623188406",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "92",
+        "denominator": "15"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "46",
+        "denominator": "3"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "79",
+        "denominator": "13800"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_GENERAL_to_ROAM_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "EG",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "1.704000000000",
+    "targetUnit": "GB",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "9.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.336000000000",
+    "customerRoundingCreditSAR": "0.003057971014",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "1.704339774557",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "213",
+        "denominator": "125"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "1917",
+        "denominator": "125"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "211",
+        "denominator": "69000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_GENERAL_to_ROAM_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "ID",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "1.136000000000",
+    "targetUnit": "GB",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "13.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.336000000000",
+    "customerRoundingCreditSAR": "0.003057971014",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "1.136226516371",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "142",
+        "denominator": "125"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "1917",
+        "denominator": "125"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "211",
+        "denominator": "69000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_GENERAL_to_ROAM_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_GENERAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "GB",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "0.852000000000",
+    "targetUnit": "GB",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": false,
+    "sourcePriceExVat": "1.614637681159",
+    "targetPriceExVat": "18.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "16.146376811594",
+    "switchingFeeSAR": "0.807318840580",
+    "valueAfterFeeSAR": "15.339057971014",
+    "targetValueSAR": "15.336000000000",
+    "customerRoundingCreditSAR": "0.003057971014",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.852169887279",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "213",
+        "denominator": "250"
+      },
+      "sourceValueSAR": {
+        "numerator": "11141",
+        "denominator": "690"
+      },
+      "switchingFeeSAR": {
+        "numerator": "11141",
+        "denominator": "13800"
+      },
+      "targetValueSAR": {
+        "numerator": "1917",
+        "denominator": "125"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "211",
+        "denominator": "69000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_DATA_GENERAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "DATA_GENERAL",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "5.946000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "1.614637681159",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.600635652174",
+    "customerRoundingCreditSAR": "0.001126022544",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "5.946697384037",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "2973",
+        "denominator": "500"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "11040731",
+        "denominator": "1150000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "34963",
+        "denominator": "31050000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_LOCAL_MIN": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "LOCAL_MIN",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "86.300000000000",
+    "targetUnit": "minute",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "0.111250000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.600875000000",
+    "customerRoundingCreditSAR": "0.000886674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "86.307970109826",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "863",
+        "denominator": "10"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "76807",
+        "denominator": "8000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "881",
+        "denominator": "993600"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_LOCAL_SMS": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "LOCAL_SMS",
+    "countryCode": null,
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "96.000000000000",
+    "targetUnit": "sms_segment",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "0.100000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.600000000000",
+    "customerRoundingCreditSAR": "0.001761674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "96.017616747182",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "96",
+        "denominator": "1"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "48",
+        "denominator": "5"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "547",
+        "denominator": "310500"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_single_provider_monthly_bundle_proxy",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_INTL_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "EG",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "7.666666666667",
+    "targetUnit": "minute",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "1.250000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.583333333333",
+    "customerRoundingCreditSAR": "0.018428341385",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "7.681409339775",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "23",
+        "denominator": "3"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "115",
+        "denominator": "12"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "2861",
+        "denominator": "155250"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_INTL_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "ID",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "5.116666666667",
+    "targetUnit": "minute",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "1.875000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.593750000000",
+    "customerRoundingCreditSAR": "0.008011674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "5.120939559850",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "307",
+        "denominator": "60"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "307",
+        "denominator": "32"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "19901",
+        "denominator": "2484000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_INTL_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "INTL_MIN",
+    "countryCode": "GB",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "3.833333333333",
+    "targetUnit": "minute",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "2.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.583333333333",
+    "customerRoundingCreditSAR": "0.018428341385",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "3.840704669887",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "23",
+        "denominator": "6"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "115",
+        "denominator": "12"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "2861",
+        "denominator": "155250"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_ROAM_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "EG",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "1.066000000000",
+    "targetUnit": "GB",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "9.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.594000000000",
+    "customerRoundingCreditSAR": "0.007761674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "1.066862408302",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "533",
+        "denominator": "500"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "4797",
+        "denominator": "500"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "241",
+        "denominator": "31050"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_ROAM_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "ID",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "0.711000000000",
+    "targetUnit": "GB",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "13.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.598500000000",
+    "customerRoundingCreditSAR": "0.003261674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.711241605535",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "711",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "19197",
+        "denominator": "2000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "4051",
+        "denominator": "1242000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "DATA_SOCIAL_to_ROAM_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "DATA_SOCIAL",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "GB",
+    "sourceQuantity": "10.000000000000",
+    "targetQuantity": "0.533000000000",
+    "targetUnit": "GB",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": false,
+    "sourcePriceExVat": "1.010711755233",
+    "targetPriceExVat": "18.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.107117552335",
+    "switchingFeeSAR": "0.505355877617",
+    "valueAfterFeeSAR": "9.601761674718",
+    "targetValueSAR": "9.594000000000",
+    "customerRoundingCreditSAR": "0.007761674718",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.533431204151",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "533",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "156913",
+        "denominator": "15525"
+      },
+      "switchingFeeSAR": {
+        "numerator": "156913",
+        "denominator": "310500"
+      },
+      "targetValueSAR": {
+        "numerator": "4797",
+        "denominator": "500"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "241",
+        "denominator": "31050"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_DATA_GENERAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "DATA_GENERAL",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "6.545000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "1.614637681159",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.567803623188",
+    "customerRoundingCreditSAR": "0.000946376812",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "6.545586123328",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "1309",
+        "denominator": "200"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "14583569",
+        "denominator": "1380000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "653",
+        "denominator": "690000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "سعر مرجعي مشتق من عينة تجزئة",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": false,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_MIN_to_DATA_SOCIAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "DATA_SOCIAL",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "10.456000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "1.010711755233",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.568002112721",
+    "customerRoundingCreditSAR": "0.000747887279",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "10.456739960997",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "1307",
+        "denominator": "125"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "205085291",
+        "denominator": "19406250"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "232219",
+        "denominator": "310500000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_multi_provider_residual_allocation",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_MIN_to_LOCAL_SMS": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "LOCAL_SMS",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "105.000000000000",
+    "targetUnit": "sms_segment",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "0.100000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.500000000000",
+    "customerRoundingCreditSAR": "0.068750000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "105.687500000000",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "105",
+        "denominator": "1"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "21",
+        "denominator": "2"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "11",
+        "denominator": "160"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_single_provider_monthly_bundle_proxy",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_MIN_to_INTL_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "INTL_MIN",
+    "countryCode": "EG",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "8.450000000000",
+    "targetUnit": "minute",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "1.250000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.562500000000",
+    "customerRoundingCreditSAR": "0.006250000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "8.455000000000",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "169",
+        "denominator": "20"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "169",
+        "denominator": "16"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "1",
+        "denominator": "160"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_INTL_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "INTL_MIN",
+    "countryCode": "ID",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "5.633333333333",
+    "targetUnit": "minute",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "1.875000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.562500000000",
+    "customerRoundingCreditSAR": "0.006250000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "5.636666666667",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "169",
+        "denominator": "30"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "169",
+        "denominator": "16"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "1",
+        "denominator": "160"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_INTL_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "INTL_MIN",
+    "countryCode": "GB",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "4.216666666667",
+    "targetUnit": "minute",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "2.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.541666666667",
+    "customerRoundingCreditSAR": "0.027083333333",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "4.227500000000",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "253",
+        "denominator": "60"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "253",
+        "denominator": "24"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "13",
+        "denominator": "480"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_ROAM_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "EG",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "1.174000000000",
+    "targetUnit": "GB",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "9.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.566000000000",
+    "customerRoundingCreditSAR": "0.002750000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "1.174305555556",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "587",
+        "denominator": "500"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "5283",
+        "denominator": "500"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "11",
+        "denominator": "4000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_ROAM_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "ID",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "0.782000000000",
+    "targetUnit": "GB",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "13.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.557000000000",
+    "customerRoundingCreditSAR": "0.011750000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.782870370370",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "391",
+        "denominator": "500"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "10557",
+        "denominator": "1000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "47",
+        "denominator": "4000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_MIN_to_ROAM_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_MIN",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "GB",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "0.587000000000",
+    "targetUnit": "GB",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": false,
+    "sourcePriceExVat": "0.111250000000",
+    "targetPriceExVat": "18.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "11.125000000000",
+    "switchingFeeSAR": "0.556250000000",
+    "valueAfterFeeSAR": "10.568750000000",
+    "targetValueSAR": "10.566000000000",
+    "customerRoundingCreditSAR": "0.002750000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.587152777778",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "587",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "89",
+        "denominator": "8"
+      },
+      "switchingFeeSAR": {
+        "numerator": "89",
+        "denominator": "160"
+      },
+      "targetValueSAR": {
+        "numerator": "5283",
+        "denominator": "500"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "11",
+        "denominator": "4000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_DATA_GENERAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "DATA_GENERAL",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "5.883000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "1.614637681159",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.498913478261",
+    "customerRoundingCreditSAR": "0.001086521739",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "5.883672919846",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "5883",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "21847501",
+        "denominator": "2300000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "2499",
+        "denominator": "2300000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_SMS_to_DATA_SOCIAL": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "DATA_SOCIAL",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "9.399000000000",
+    "targetUnit": "GB",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "1.010711755233",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.499679787440",
+    "customerRoundingCreditSAR": "0.000320212560",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "9.399316818874",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "9399",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "491608429",
+        "denominator": "51750000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "16571",
+        "denominator": "51750000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_multi_provider_residual_allocation",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_SMS_to_LOCAL_MIN": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "LOCAL_MIN",
+    "countryCode": null,
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "85.383333333333",
+    "targetUnit": "minute",
+    "countryTier": null,
+    "countryMultiplier": null,
+    "countryReferenceVerified": null,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "0.111250000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.498895833333",
+    "customerRoundingCreditSAR": "0.001104166667",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "85.393258426966",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "5123",
+        "denominator": "60"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "455947",
+        "denominator": "48000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "53",
+        "denominator": "48000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "multi_provider_sample_average",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "local",
+    "notes": []
+  },
+  "LOCAL_SMS_to_INTL_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "INTL_MIN",
+    "countryCode": "EG",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "7.600000000000",
+    "targetUnit": "minute",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "1.250000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.500000000000",
+    "customerRoundingCreditSAR": "0.000000000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "7.600000000000",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "38",
+        "denominator": "5"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "19",
+        "denominator": "2"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_INTL_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "INTL_MIN",
+    "countryCode": "ID",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "5.066666666667",
+    "targetUnit": "minute",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "1.875000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.500000000000",
+    "customerRoundingCreditSAR": "0.000000000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "5.066666666667",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "76",
+        "denominator": "15"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "19",
+        "denominator": "2"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_INTL_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "INTL_MIN",
+    "countryCode": "GB",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "3.800000000000",
+    "targetUnit": "minute",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "2.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.500000000000",
+    "customerRoundingCreditSAR": "0.000000000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "3.800000000000",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "19",
+        "denominator": "5"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "19",
+        "denominator": "2"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_ROAM_EG": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "EG",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "1.055000000000",
+    "targetUnit": "GB",
+    "countryTier": "standard",
+    "countryMultiplier": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "9.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.495000000000",
+    "customerRoundingCreditSAR": "0.005000000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "1.055555555556",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "211",
+        "denominator": "200"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "1899",
+        "denominator": "200"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "1",
+        "denominator": "200"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_ROAM_ID": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "ID",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "0.703000000000",
+    "targetUnit": "GB",
+    "countryTier": "medium",
+    "countryMultiplier": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "countryReferenceVerified": true,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "13.500000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.490500000000",
+    "customerRoundingCreditSAR": "0.009500000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.703703703704",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "703",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "18981",
+        "denominator": "2000"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "19",
+        "denominator": "2000"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  },
+  "LOCAL_SMS_to_ROAM_GB": {
+    "tariffVersion": "flexi-telecom-all-services-topup-v8",
+    "status": "prototype_quote",
+    "sourceId": "LOCAL_SMS",
+    "targetId": "ROAMING_DATA",
+    "countryCode": "GB",
+    "sourceQuantity": "100.000000000000",
+    "targetQuantity": "0.527000000000",
+    "targetUnit": "GB",
+    "countryTier": "high",
+    "countryMultiplier": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "countryReferenceVerified": false,
+    "sourcePriceExVat": "0.100000000000",
+    "targetPriceExVat": "18.000000000000",
+    "feeRate": "0.0500",
+    "sourceValueSAR": "10.000000000000",
+    "switchingFeeSAR": "0.500000000000",
+    "valueAfterFeeSAR": "9.500000000000",
+    "targetValueSAR": "9.486000000000",
+    "customerRoundingCreditSAR": "0.014000000000",
+    "mathematicalTargetQuantityBeforeDeliveryRounding": "0.527777777778",
+    "exact": {
+      "sourceQuantity": {
+        "numerator": "100",
+        "denominator": "1"
+      },
+      "targetQuantity": {
+        "numerator": "527",
+        "denominator": "1000"
+      },
+      "sourceValueSAR": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "switchingFeeSAR": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "targetValueSAR": {
+        "numerator": "4743",
+        "denominator": "500"
+      },
+      "customerRoundingCreditSAR": {
+        "numerator": "7",
+        "denominator": "500"
+      }
+    },
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "pricingLabel": "الحساب يتضمن سعرًا تقديريًا للنموذج",
+    "pricingKind": "model_assumption_three_country_tiers",
+    "containsModelAssumption": true,
+    "destinationAvailabilityConfirmed": false,
+    "productionActivationAllowed": false,
+    "destinationScope": "selected_country",
+    "notes": []
+  }
+}

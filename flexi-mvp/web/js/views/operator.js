@@ -1,7 +1,7 @@
 // Company console (Waha Mobile + Flexi): revenue, rate card, business case,
 // subscribers and the invoice ledger.
 import { icon } from '../icons.js';
-import { date, esc, int, money, pct, qty, sar } from '../format.js';
+import { UNL, date, esc, int, money, pct, qty, sar } from '../format.js';
 
 const GROUPS = [
   { id: 'plan', title: 'أسعار مكونات الباقة', note: 'لكل 4 أسابيع' },
@@ -127,9 +127,11 @@ function bizCase(s, o) {
 
 // ---------------------------------------------------------------- subscribers & ledger
 function specText(spec) {
-  const parts = [qty('data_gb', spec.data_gb)];
-  if (spec.local_min) parts.push(`${int(spec.local_min)} محلية`);
-  if (spec.intl_min) parts.push(`${int(spec.intl_min)} دولية`);
+  const selected = { ...spec, ...spec.demo_options };
+  const parts = [qty('data_gb', selected.data_gb)];
+  if (selected.local_min) parts.push(`${selected.local_min === UNL ? 'غير محدود' : int(selected.local_min)} محلية`);
+  if (selected.intl_min) parts.push(`${selected.intl_min === UNL ? 'غير محدود' : int(selected.intl_min)} دولية`);
+  if (selected.sms !== undefined) parts.push(selected.sms === UNL ? 'رسائل غير محدودة' : `${int(selected.sms)} رسالة`);
   return parts.join(' · ');
 }
 
@@ -140,7 +142,7 @@ function subscribersPanel(o) {
     <div class="table-wrap"><table class="data">
       <thead><tr><th>العميل</th><th>الباقة</th><th class="n">الدورة</th><th class="n">السعر</th></tr></thead>
       <tbody>${o.subscribers.length ? o.subscribers.map((x) => `
-        <tr><td><b>${esc(x.name)}</b></td><td class="wrap">${esc(specText(x.spec))}</td><td class="n num">${int(x.cycle_no)}</td><td class="n num">${sar(x.total)}</td></tr>`).join('')
+        <tr><td><b>${esc(x.name)}</b></td><td class="wrap">${esc(specText(x.spec))}</td><td class="n num">${int(x.cycle_no)}</td><td class="n num">${x.pricing_pending ? 'قيد التسعير' : sar(x.total)}</td></tr>`).join('')
         : '<tr><td colspan="4" class="empty">ما فيه مشتركين</td></tr>'}</tbody>
     </table></div>
   </section>`;
@@ -156,7 +158,7 @@ function ledgerPanel(o) {
       <thead><tr><th>الفاتورة</th><th>العميل</th><th class="n">الإجمالي</th><th class="n">حصة Flexi</th></tr></thead>
       <tbody>${o.invoices.map((i) => `
         <tr><td><button class="link num" data-action="open-invoice" data-number="${esc(i.number)}">${esc(i.number)}</button><br><span class="badge ${KIND_BADGE[i.kind]}">${esc(i.kind_label)}</span> <small class="subtle">${date(i.issued_at)}</small></td>
-        <td>${esc(i.customer)}</td><td class="n num">${money(i.total)}</td><td class="n num">${money(i.platform)}</td></tr>`).join('')}</tbody>
+        <td>${esc(i.customer)}</td><td class="n num">${i.pricing_pending ? 'قيد التسعير' : money(i.total)}</td><td class="n num">${money(i.platform)}</td></tr>`).join('')}</tbody>
     </table></div>
   </section>`;
 }

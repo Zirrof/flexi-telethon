@@ -93,7 +93,7 @@ class RateCard:
         def money(v, what):
             if not isinstance(v, int) or v < 0:
                 raise PricingError("invalid_rate_card", "سعر غير صالح: %s" % what)
-        for key in ("line_base", "flexi_fee", "topup_fee"):
+        for key in ("flexi_fee", "topup_fee"):
             money(r[key], key)
         for key in ("data", "local_min", "intl_min"):
             spec = r[key]
@@ -167,9 +167,8 @@ class RateCard:
 
     def price_plan(self, spec: dict, include_fee: bool = True) -> dict:
         p = self.normalize_plan(spec)
-        lines = [line("base", "الخط الأساسي", "رقم + شبكة 5G + رسائل محلية غير محدودة", self.raw["line_base"])]
-        lines.append(line("data_gb", "بيانات محلية", qty_text("data_gb", p["data_gb"]),
-                          self.resource_price("data_gb", p["data_gb"])))
+        lines = [line("data_gb", "بيانات محلية", qty_text("data_gb", p["data_gb"]),
+                      self.resource_price("data_gb", p["data_gb"]))]
         if p["local_min"]:
             lines.append(line("local_min", "دقائق محلية", qty_text("local_min", p["local_min"]) + " لكل الشبكات",
                               self.resource_price("local_min", p["local_min"])))

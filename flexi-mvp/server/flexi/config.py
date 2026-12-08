@@ -9,6 +9,7 @@ change all of them from its console.
 """
 
 CYCLE_DAYS = 28  # "4 weeks", the KSA prepaid standard
+DEMO_UNLIMITED_PRICE_H = 30000  # Temporary per-service price for unlimited plan options.
 
 # White-label: Flexi runs inside an operator's app and invoices carry the
 # operator's name. This operator is fictional, for the demo only.
@@ -24,8 +25,6 @@ OPERATOR = {
 PLATFORM_SHARE = 0.30
 
 RATE_CARD = {
-    # Number + 5G access + unlimited local SMS.
-    "line_base": 2900,
     "data": {
         "tiers": [{"upto": 10, "price": 250}, {"upto": 100, "price": 150}],  # per GB
         "min": 1, "max": 100, "step": 1,
@@ -38,11 +37,11 @@ RATE_CARD = {
         "tiers": [{"upto": 500, "price": 15}],  # blended average across destinations
         "min": 0, "max": 500, "step": 25,
     },
-    "flexi_fee": 575,   # per 4-week cycle
-    "topup_fee": 500,   # per top-up
+    "flexi_fee": 2000,  # per 4-week cycle
+    "topup_fee": 750,   # per top-up
     # Top-ups are charged at the first-tier rate and last until the cycle ends.
-    # Unlimited data exists only as a top-up: data_unl is the price of a full
-    # cycle, charged for the days left until renewal.
+    # The unlimited data top-up price represents a full cycle and is prorated
+    # for the days left until renewal.
     "topup_unit": {"data": 250, "local_min": 2, "intl_min": 15, "data_unl": 29900},
     "topup_max": {"data": 50, "local_min": 1000, "intl_min": 500},
 }

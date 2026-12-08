@@ -6,10 +6,12 @@ from __future__ import annotations
 
 import copy
 import threading
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
+from fractions import Fraction
 from typing import Callable, Dict, List, Optional
+from uuid import uuid4
 
-from . import advisor, config, invoices
+from . import advisor, config, conversion, demo_plan, invoices
 from .pricing import RESOURCES, UNL, PricingError, RateCard, sar
 from .store import Store
 
@@ -32,7 +34,6 @@ RES_LABEL = {
 
 # Rate card fields the operator edits from its console (SAR).
 RATE_FIELDS = [
-    ("line_base", "الخط الأساسي", "plan", ["line_base"]),
     ("data_t1", "بيانات: أول 10 جيجا (لكل جيجا)", "plan", ["data", "tiers", 0, "price"]),
     ("data_t2", "بيانات: بعد 10 جيجا (لكل جيجا)", "plan", ["data", "tiers", 1, "price"]),
     ("local_t1", "دقيقة محلية حتى 1000", "plan", ["local_min", "tiers", 0, "price"]),
@@ -46,6 +47,21 @@ RATE_FIELDS = [
     ("topup_data_unl", "شحن: بيانات غير محدودة (سعر الدورة كاملة، يُحسب على الأيام الباقية)", "topup",
      ["topup_unit", "data_unl"]),
 ]
+
+CONVERSION_ERRORS = {
+    "UNKNOWN_SERVICE": "اختر خدمة صالحة",
+    "SOURCE_IS_INTO_ONLY": "هذي الخدمة تستقبل التحويل فقط",
+    "SOURCE_NOT_ELIGIBLE": "رصيد هذي الخدمة غير قابل للتحويل",
+    "MEMBERSHIP_NOT_ACTIVE": "التحويل يتطلب عضوية مدفوعة للدورة الحالية",
+    "SAME_SERVICE": "اختر خدمة مختلفة للتحويل إليها",
+    "SELECT_FOREIGN_COUNTRY": "اختر دولة للتحويل إليها",
+    "COUNTRY_PRICE_UNAVAILABLE": "التحويل غير متاح لهذي الدولة",
+    "QUANTITY_MUST_BE_POSITIVE": "أدخل كمية أكبر من صفر",
+    "QUANTITY_NOT_MULTIPLE_OF_DELIVERY_STEP": "أدخل كمية توافق وحدة التحويل",
+    "INSUFFICIENT_REMAINING_ALLOWANCE": "الكمية أكبر من رصيدك المتبقي",
+    "BALANCE_EXPIRED_OR_INVALID_TIME": "انتهت صلاحية رصيد هذي الدورة",
+    "BELOW_MINIMUM_TARGET_QUANTITY": "الكمية أقل من الحد المطلوب للتحويل",
+}
 
 
 def _get(d, path):
@@ -61,12 +77,27 @@ def _set(d, path, value):
 
 
 class FlexiService:
-    def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], datetime]] = None):
+    def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], datetime]] = None, *,
+                 demo: bool = False):
         self.store = Store(db_path)
         self.lock = threading.RLock()
         self.clock = clock or datetime.now
+        self.demo = demo
         if not self.store.members():
             self.reset()
+        self._migrate_fees()
+
+    def _migrate_fees(self):
+        with self.store.transaction():
+            if self.store.get_setting("fee_defaults_v8"):
+                return
+            raw = self.store.get_setting("rate_card")
+            if raw:
+                for key, previous_default in (("flexi_fee", 575), ("topup_fee", 500)):
+                    if raw[key] == previous_default:
+                        raw[key] = config.RATE_CARD[key]
+                self.store.put_setting("rate_card", raw)
+            self.store.put_setting("fee_defaults_v8", True)
 
     # -- basics --------------------------------------------------------------------
     def offset_days(self) -> int:
@@ -99,7 +130,10 @@ class FlexiService:
             "resources": RES_LABEL,
             "now": self.now().isoformat(),
             "demo_day": self.offset_days(),
+            "demo_subscription": self.demo,
         })
+        if self.demo:
+            out["demo_unlimited_price_h"] = config.DEMO_UNLIMITED_PRICE_H
         return out
 
     def members(self) -> List[dict]:
@@ -111,12 +145,20 @@ class FlexiService:
         return out
 
     # -- quotes --------------------------------------------------------------------
-    def quote_plan(self, spec: dict) -> dict:
+    def _subscription_quote(self, spec: dict, options=None) -> dict:
         card = self.card()
         try:
-            q = card.price_plan(spec)
+            if options is None:
+                return card.price_plan(spec)
+            if not self.demo:
+                raise BadRequest("demo_only", "خيارات التسعير المعلّق متاحة في العرض التجريبي فقط")
+            normalized = card.normalize_plan(spec)
+            return demo_plan.quote(card, dict(normalized, demo_options=demo_plan.validate(options)))
         except PricingError as e:
             raise self._bad(e)
+
+    def quote_plan(self, spec: dict, demo_options=None) -> dict:
+        q = self._subscription_quote(spec, demo_options)
         return {"quote": q, "economics": invoices.economics(q)}
 
     def quote_topup(self, member_id: str, spec: dict) -> dict:
@@ -129,10 +171,118 @@ class FlexiService:
     def _price_topup(self, sub: dict, spec: dict) -> dict:
         pos = advisor.cycle_position(sub, self.now().date())
         try:
-            return self.card().price_topup(spec, pos["days_left"], sub["cycle_days"],
-                                           data_unl_active=sub["added"].get("data_gb") == UNL)
+            q = self.card().price_topup(
+                spec, pos["days_left"], sub["cycle_days"],
+                data_unl_active=sub["added"].get("data_gb") == UNL or demo_plan.unlimited(sub["spec"], "data_gb"))
+            for res in ("local_min", "intl_min"):
+                if q["spec"][res] and demo_plan.unlimited(sub["spec"], res):
+                    raise BadRequest("invalid_topup", "هذا البند غير محدود في باقتك")
+            return q
         except PricingError as e:
             raise self._bad(e)
+
+    # -- mid-cycle conversion ------------------------------------------------------
+    def _conversion_net(self, sub):
+        transfers = self.store.conversions(sub["member_id"], sub["cycle_no"])
+        return conversion.balances(transfers)
+
+    @staticmethod
+    def _finite_balance(sub, resource, adjustment):
+        added = sub["added"].get(resource, 0)
+        if added == UNL or demo_plan.unlimited(sub["spec"], resource):
+            return None
+        return sub["spec"][resource] + added + adjustment - conversion.fraction(sub["used"].get(resource, 0))
+
+    def _conversion_sources(self, sub, net):
+        quantities = {service: net[(service, None)] for service in ("DATA_SOCIAL", "LOCAL_SMS")
+                      if (service, None) in net}
+        for resource in ("data_gb", "local_min"):
+            service = conversion.RESOURCE_SERVICES[resource]
+            quantities[service] = self._finite_balance(sub, resource, net.get((service, None), Fraction()))
+        return {service: value for service, value in quantities.items() if value is not None}
+
+    @staticmethod
+    def _cycle_expiry(sub, now):
+        end = date.fromisoformat(sub["cycle_start"]) + timedelta(days=sub["cycle_days"])
+        return datetime.combine(end, time.min, tzinfo=now.tzinfo)
+
+    def conversion_options(self, member_id):
+        with self.lock:
+            sub = self._require_sub(member_id)
+            tariff = conversion.TARIFF
+            now = self.now()
+            active = (sub["conversion_tariff"] == tariff["version"] and self._cycle_expiry(sub, now) > now
+                      and self.store.has_cycle_payment(member_id, sub["cycle_no"]))
+            sources = self._conversion_sources(sub, self._conversion_net(sub)) if active else {}
+            return {
+                "sources": [{"id": service, "available": conversion.allowance_units(service, amount)}
+                            for service, amount in sources.items()
+                            if tariff["services"][service]["can_switch_out"]
+                            and conversion.allowance_units(service, amount) > 0],
+                "services": {key: {"label": item["label_ar"], "unit": item["unit"],
+                                    "requiresCountry": bool(item.get("requires_country")),
+                                    "canSwitchIn": item["can_switch_in"]}
+                             for key, item in tariff["services"].items()},
+                "countries": [code for code in tariff["country_tiers"] if code != "SA"],
+            }
+
+    def _conversion_quote(self, sub, body):
+        tariff = conversion.TARIFF
+        now = self.now()
+        source = body.get("sourceId")
+        service = tariff["services"].get(source) if isinstance(source, str) else None
+        if not service:
+            raise BadRequest("UNKNOWN_SERVICE", CONVERSION_ERRORS["UNKNOWN_SERVICE"])
+        available = (self._conversion_sources(sub, self._conversion_net(sub)).get(source)
+                     if service["can_switch_out"] else None)
+        # The input is in whole delivery units, so minutes can be quoted to an exact second.
+        units = body.get("units")
+        quantity = Fraction()
+        if type(units) is int and units > 0:
+            quantity = units * conversion.fraction(service["delivery_step"])
+        try:
+            quote = conversion.quote({
+                "tariffVersion": tariff["version"], "sourceTariffVersion": sub["conversion_tariff"],
+                "membershipPaidForCycle": self.store.has_cycle_payment(sub["member_id"], sub["cycle_no"]),
+                "sourceOrigin": "flexi_paid" if available is not None else "ineligible",
+                "sourceId": source, "targetId": body.get("targetId"), "countryCode": body.get("countryCode"),
+                "sourceQuantity": conversion.exact(quantity),
+                "availableQuantity": conversion.exact(available or Fraction()),
+                "asOf": now.isoformat(), "sourceExpiresAt": self._cycle_expiry(sub, now).isoformat(),
+            })
+        except conversion.ConversionError as error:
+            code = str(error)
+            raise BadRequest(code, CONVERSION_ERRORS.get(code, "التحويل غير متاح لهذي الخدمة")) from error
+        quote["remainingSourceQuantity"] = conversion.exact(available - quantity)
+        return quote
+
+    def quote_conversion(self, member_id, body):
+        with self.lock, self.store.transaction():
+            sub = self._require_sub(member_id)
+            quote = self._conversion_quote(sub, body)
+            quote_id = uuid4().hex
+            self.store.add_conversion_quote(quote_id, member_id, sub["cycle_no"], quote)
+        return {"quoteId": quote_id, "quote": quote}
+
+    def convert(self, member_id, quote_id):
+        if not isinstance(quote_id, str):
+            raise BadRequest("INVALID_CONVERSION_QUOTE", "اطلب عرض تحويل جديد")
+        with self.lock, self.store.transaction():
+            saved = self.store.conversion_quote(quote_id, member_id)
+            if not saved:
+                raise BadRequest("INVALID_CONVERSION_QUOTE", "اطلب عرض تحويل جديد")
+            quote = saved["data"]
+            if not saved["confirmed"]:
+                sub = self._require_sub(member_id)
+                if saved["cycle_no"] != sub["cycle_no"]:
+                    raise BadRequest("STALE_CONVERSION_QUOTE", "تغيّرت الدورة. اطلب عرض تحويل جديد")
+                request = dict(quote, units=conversion.allowance_units(
+                    quote["sourceId"], conversion.fraction(quote["exact"]["sourceQuantity"])))
+                if self._conversion_quote(sub, request) != quote:
+                    raise BadRequest("STALE_CONVERSION_QUOTE", "تغيّر رصيدك. اطلب عرض تحويل جديد")
+                # The confirmed journal row is the debit, credit, fee and exact residual.
+                self.store.confirm_conversion(quote_id)
+            return {"conversion": quote, "account": self.account(member_id)}
 
     # -- account -------------------------------------------------------------------
     def account(self, member_id: str) -> dict:
@@ -155,33 +305,59 @@ class FlexiService:
             if not sub:
                 return out
             pos = advisor.cycle_position(sub, today)
-            proj = advisor.project(sub, today)
+            net = self._conversion_net(sub)
+            adjustments = {r: net.get((service, None), Fraction()) for r, service in conversion.RESOURCE_SERVICES.items()
+                           if r != "intl_min"}
+            proj = advisor.project(sub, today, adjustments)
             cycle_invs = [i for i in invs if i["cycle_no"] == sub["cycle_no"]]
             topup_paid = round(sum(i["total"] for i in cycle_invs if i["kind"] == "topup"), 2)
             plan_paid = round(sum(i["total"] for i in cycle_invs if i["kind"] != "topup"), 2)
             start = date.fromisoformat(sub["cycle_start"])
             out["subscription"] = {
                 "spec": sub["spec"],
-                "quote": card.price_plan(sub["spec"]),
+                "quote": demo_plan.quote(card, sub["spec"]),
                 "next_spec": sub.get("next_spec"),
-                "next_quote": card.price_plan(sub["next_spec"]) if sub.get("next_spec") else None,
+                "next_quote": demo_plan.quote(card, sub["next_spec"]) if sub.get("next_spec") else None,
                 "cycle": dict(pos, no=sub["cycle_no"], start=sub["cycle_start"],
                               renews_on=(start + timedelta(days=sub["cycle_days"])).isoformat()),
                 "resources": [dict(proj[r], id=r, **RES_LABEL[r]) for r in RESOURCES],
+                "conversion_balances": [],
                 "spend": {"plan": plan_paid, "topups": topup_paid, "total": round(plan_paid + topup_paid, 2)},
-                "unl_topup": {"active": sub["added"].get("data_gb") == UNL,
+                "unl_topup": {"active": proj["data_gb"]["unlimited"],
                               "price": sar(card.unl_data_price(pos["days_left"], sub["cycle_days"])),
                               "days_left": pos["days_left"]},
             }
+            for resource in out["subscription"]["resources"]:
+                key = resource["id"]
+                if adjustments.get(key) and not resource["unlimited"]:
+                    service = conversion.RESOURCE_SERVICES[key]
+                    resource["conversion_units"] = conversion.allowance_units(
+                        service, self._finite_balance(sub, key, adjustments[key]))
+                    resource["conversion_available_units"] = conversion.allowance_units(
+                        service, sub["spec"][key] + sub["added"].get(key, 0) + adjustments[key])
+            merged = {conversion.RESOURCE_SERVICES[r["id"]] for r in out["subscription"]["resources"]
+                      if not r["unlimited"] and r["id"] != "intl_min"}
+            for (service, country), amount in net.items():
+                if amount <= 0 or (not country and service in merged):
+                    continue
+                item = conversion.TARIFF["services"][service]
+                out["subscription"]["conversion_balances"].append({
+                    "service": service, "country": country, "label": item["label_ar"], "unit": item["unit"],
+                    "quantity": conversion.exact(amount),
+                })
             out["suggestions"] = {
                 "topup": advisor.topup_suggestion(card, proj, pos),
-                "resize": advisor.resize_suggestion(card, sub, proj, pos, topup_paid),
+                "resize": None if out["subscription"]["quote"].get("pending_lines") else
+                advisor.resize_suggestion(card, sub, proj, pos, topup_paid),
             }
             return out
 
     @staticmethod
     def _inv_summary(i: dict) -> dict:
-        return {k: i[k] for k in ("number", "kind", "kind_label", "issued_at", "total", "cycle_no")}
+        summary = {k: i[k] for k in ("number", "kind", "kind_label", "issued_at", "total", "cycle_no")}
+        if i.get("pending_lines"):
+            summary["pricing_pending"] = True
+        return summary
 
     def _require_sub(self, member_id: str) -> dict:
         sub = self.store.subscription(member_id)
@@ -202,16 +378,12 @@ class FlexiService:
     def _period(start: date, days: int) -> dict:
         return {"from": start.isoformat(), "to": (start + timedelta(days=days - 1)).isoformat()}
 
-    def subscribe(self, member_id: str, spec: dict) -> dict:
+    def subscribe(self, member_id: str, spec: dict, demo_options=None) -> dict:
         with self.lock:
             m = self._member(member_id)
             if self.store.subscription(member_id):
                 raise BadRequest("already_subscribed", "عندك باقة فعّالة. عدّل باقة الدورة الجاية بدلها")
-            card = self.card()
-            try:
-                q = card.price_plan(spec)
-            except PricingError as e:
-                raise self._bad(e)
+            q = self._subscription_quote(spec, demo_options)
             when = self.now()
             with self.store.transaction():
                 self.store.put_subscription({
@@ -219,19 +391,18 @@ class FlexiService:
                     "cycle_start": when.date().isoformat(), "cycle_days": config.CYCLE_DAYS,
                     "used": {r: 0 for r in RESOURCES}, "added": {r: 0 for r in RESOURCES},
                     "started_at": when.isoformat(),
+                    "conversion_tariff": conversion.TARIFF["version"],
                 })
                 inv = self._issue(m, "subscription", q, 1, when, self._period(when.date(), config.CYCLE_DAYS))
         return {"invoice": inv, "account": self.account(member_id)}
 
-    def set_next_plan(self, member_id: str, spec: dict) -> dict:
+    def set_next_plan(self, member_id: str, spec: dict, demo_options=None) -> dict:
         with self.lock:
             self._member(member_id)
             sub = self._require_sub(member_id)
-            card = self.card()
-            try:
-                q = card.price_plan(spec)
-            except PricingError as e:
-                raise self._bad(e)
+            q = self._subscription_quote(spec, demo_options)
+            if q.get("pending_lines"):
+                raise BadRequest("pricing_pending", "تسعير الخيارات المحددة غير متاح حالياً")
             sub["next_spec"] = None if q["spec"] == sub["spec"] else q["spec"]
             with self.store.transaction():
                 self.store.put_subscription(sub)
@@ -289,26 +460,29 @@ class FlexiService:
 
     def _use_one_day(self, sub: dict) -> None:
         pace = self._member(sub["member_id"])["profile"]["pace"]
+        net = self._conversion_net(sub)
         for r in RESOURCES:
-            used = sub["used"].get(r, 0)
-            more = pace.get(r, 0)
-            added = sub["added"].get(r, 0)
-            if added != UNL:
-                more = max(0.0, min(more, sub["spec"][r] + added - used))
-            sub["used"][r] = round(used + more, 3)
+            used = conversion.fraction(sub["used"].get(r, 0))
+            more = conversion.fraction(pace.get(r, 0))
+            remaining = self._finite_balance(sub, r, net.get((conversion.RESOURCE_SERVICES[r], None), Fraction()))
+            if remaining is not None:
+                more = max(Fraction(), min(more, remaining))
+            amount = used + more
+            sub["used"][r] = float(amount) if (amount * 1000).denominator == 1 else conversion.exact(amount)
 
     def _renew(self, card: RateCard, sub: dict) -> dict:
         m = self._member(sub["member_id"])
         start = date.fromisoformat(sub["cycle_start"]) + timedelta(days=sub["cycle_days"])
         spec = sub.get("next_spec") or sub["spec"]
-        q = card.price_plan(spec)
+        q = demo_plan.quote(card, spec)
         sub.update({"spec": q["spec"], "next_spec": None, "cycle_no": sub["cycle_no"] + 1,
                     "cycle_start": start.isoformat(), "used": {r: 0 for r in RESOURCES},
-                    "added": {r: 0 for r in RESOURCES}})
+                    "added": {r: 0 for r in RESOURCES}, "conversion_tariff": conversion.TARIFF["version"]})
         self.store.put_subscription(sub)
         when = datetime.combine(start, self.now().time())
         inv = self._issue(m, "renewal", q, sub["cycle_no"], when, self._period(start, sub["cycle_days"]))
-        return {"member": m["id"], "invoice": inv["number"], "total": inv["total"]}
+        return {"member": m["id"], "invoice": inv["number"], "total": inv["total"],
+                "pricing_pending": bool(inv.get("pending_lines"))}
 
     # -- operator ------------------------------------------------------------------
     def overview(self) -> dict:
@@ -332,13 +506,15 @@ class FlexiService:
                 k["plans"] += e["units"]
                 k["flexi_fees"] += e["fees"]
         k = {key: (round(v, 2) if isinstance(v, float) else v) for key, v in k.items()}
-        bills = [card.price_plan(s["spec"])["total"] for s in subs]
+        plans = [(s, demo_plan.quote(card, s["spec"])) for s in subs]
+        bills = [q["total"] for _, q in plans]
         return {
             "kpis": k,
             "avg_bill": round(sum(bills) / len(bills), 2) if bills else 0,
             "subscribers": [{"member": s["member_id"], "name": names.get(s["member_id"]),
-                             "spec": s["spec"], "total": card.price_plan(s["spec"])["total"],
-                             "cycle_no": s["cycle_no"]} for s in subs],
+                             "spec": s["spec"], "total": q["total"],
+                             "pricing_pending": bool(q.get("pending_lines")),
+                             "cycle_no": s["cycle_no"]} for s, q in plans],
             "invoices": [dict(self._inv_summary(i), customer=i["customer"]["name"],
                               platform=i["economics"]["platform"])
                          for i in invs[:40]],
@@ -386,3 +562,4 @@ class FlexiService:
             with self.store.transaction():
                 self.store.wipe()
                 seed(self)
+                self.store.put_setting("fee_defaults_v8", True)

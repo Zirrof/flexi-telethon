@@ -21,13 +21,13 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(a["status"], "new")
         spec = a["sizing"]["spec"]
         self.assertEqual(spec, {"data_gb": 21, "local_min": 200, "intl_min": 0})
-        self.assertEqual(a["sizing"]["quote"]["total"], 80.25)
+        self.assertEqual(a["sizing"]["quote"]["total"], 65.5)
 
     def test_subscribe_issues_first_invoice(self):
         spec = self.svc.account("reem")["sizing"]["spec"]
         out = self.svc.subscribe("reem", spec)
         inv = out["invoice"]
-        self.assertEqual((inv["kind"], inv["total"], inv["cycle_no"]), ("subscription", 80.25, 1))
+        self.assertEqual((inv["kind"], inv["total"], inv["cycle_no"]), ("subscription", 65.5, 1))
         self.assertEqual(out["account"]["status"], "active")
         self.assertEqual(out["account"]["subscription"]["cycle"]["day"], 1)
         with self.assertRaises(BadRequest):
@@ -39,9 +39,9 @@ class ServiceTest(unittest.TestCase):
         a = self.svc.account("reem")
         self.assertEqual(a["subscription"]["cycle"]["day"], 15)
         sg = a["suggestions"]["topup"]
-        self.assertEqual((sg["resource"], sg["amount"], sg["quote_total"]), ("data_gb", 3, 12.5))
+        self.assertEqual((sg["resource"], sg["amount"], sg["quote_total"]), ("data_gb", 3, 15.0))
         out = self.svc.topup("reem", sg["spec"])
-        self.assertEqual((out["invoice"]["kind"], out["invoice"]["total"]), ("topup", 12.5))
+        self.assertEqual((out["invoice"]["kind"], out["invoice"]["total"]), ("topup", 15.0))
         data = next(r for r in out["account"]["subscription"]["resources"] if r["id"] == "data_gb")
         self.assertEqual(data["available"], 24)
         rs = out["account"]["suggestions"]["resize"]
@@ -54,7 +54,7 @@ class ServiceTest(unittest.TestCase):
         a = self.svc.account("reem")
         self.assertEqual(a["subscription"]["unl_topup"], {"active": False, "price": 149.5, "days_left": 14})
         out = self.svc.topup("reem", {"data_gb": "unl"})
-        self.assertEqual(out["invoice"]["total"], 154.5)
+        self.assertEqual(out["invoice"]["total"], 157.0)
         sub = out["account"]["subscription"]
         self.assertTrue(sub["unl_topup"]["active"])
         self.assertTrue(sub["resources"][0]["unlimited"])
@@ -89,14 +89,61 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(a["suggestions"]["topup"]["resource"], "intl_min")
         rs = a["suggestions"]["resize"]
         self.assertEqual(rs["spec"]["intl_min"], 225)
-        self.assertEqual(a["subscription"]["quote"]["total"], 94.25)
+        self.assertEqual(a["subscription"]["quote"]["total"], 79.5)
         kinds = [i["kind"] for i in a["invoices"]]
         self.assertEqual(kinds.count("renewal"), 2)
 
     def test_unlimited_cannot_be_part_of_a_plan(self):
         with self.assertRaises(BadRequest):
             self.svc.subscribe("reem", {"data_gb": "unl", "local_min": 0, "intl_min": 0})
-        self.assertEqual(self.svc.account("fahad")["subscription"]["quote"]["total"], 45.25)
+        self.assertEqual(self.svc.account("fahad")["subscription"]["quote"]["total"], 30.5)
+
+    def test_pending_subscription_requires_demo_and_valid_options(self):
+        spec = {"data_gb": 21, "local_min": 200}
+        for action in (self.svc.quote_plan, lambda spec, options: self.svc.subscribe("reem", spec, options)):
+            with self.assertRaises(BadRequest) as error:
+                action(spec, {"data_gb": "unl"})
+            self.assertEqual(error.exception.code, "demo_only")
+        self.assertEqual(self.svc.account("reem")["status"], "new")
+        demo = FlexiService(clock=lambda: NOW, demo=True)
+        for options in ({"sms": 501}, {"sms": True}, {"local_min": 15}, {"unknown": "unl"}):
+            with self.subTest(options=options), self.assertRaises(BadRequest):
+                demo.subscribe("reem", spec, options)
+        self.assertEqual(demo.account("reem")["status"], "new")
+
+    def test_demo_subscription_keeps_allowances_and_only_prices_configured_items(self):
+        demo = FlexiService(clock=lambda: NOW, demo=True)
+        spec = {"data_gb": 21, "local_min": 200, "intl_min": 25}
+        options = {"data_gb": "unl", "intl_min": "unl", "sms": 48}
+        quote = demo.quote_plan(spec, options)["quote"]
+        out = demo.subscribe("reem", spec, options)
+        invoice = demo.invoice(out["invoice"]["number"])
+        self.assertEqual(invoice["total"], 624.0)
+        self.assertEqual(invoice["total"], quote["total"])
+        self.assertEqual(invoice["pending_lines"], quote["pending_lines"])
+        self.assertEqual({line["id"]: line["amount"] for line in invoice["lines"]},
+                         {"local_min": 4, "data_gb": 300, "intl_min": 300, "flexi_fee": 20.0})
+        self.assertEqual([line["id"] for line in invoice["pending_lines"]], ["sms"])
+        self.assertEqual(out["account"]["subscription"]["spec"]["demo_options"], options)
+        self.assertTrue(out["account"]["invoices"][0]["pricing_pending"])
+        demo.advance(27)
+        data = demo.account("reem")["subscription"]["resources"][0]
+        self.assertTrue(data["unlimited"])
+        self.assertGreater(data["used"], 21)
+        demo.advance(1)
+        renewed = demo.account("reem")["subscription"]
+        self.assertEqual(renewed["spec"]["demo_options"], options)
+        self.assertEqual(demo.invoices("reem")[0]["pending_lines"], invoice["pending_lines"])
+
+    def test_demo_subscription_prices_each_unlimited_service(self):
+        demo = FlexiService(clock=lambda: NOW, demo=True)
+        spec = {"data_gb": 21, "local_min": 200, "intl_min": 25}
+        options = {key: "unl" for key in (*spec, "sms")}
+        invoice = demo.subscribe("reem", spec, options)["invoice"]
+        self.assertEqual(invoice["total"], 1220.0)
+        self.assertNotIn("pending_lines", invoice)
+        self.assertEqual({item["id"] for item in invoice["lines"] if item["amount"] == 300}, set(options))
+        self.assertEqual(demo.set_next_plan("reem", spec, {"sms": "unl"})["quote"]["total"], 369.25)
 
     def test_failed_topup_changes_nothing(self):
         before = self.svc.account("khaled")
@@ -110,7 +157,7 @@ class ServiceTest(unittest.TestCase):
         before = self.svc.quote_plan({"data_gb": 5, "local_min": 100, "intl_min": 0})["quote"]["total"]
         o = self.svc.update_rate_card({"values": {"flexi_fee": 9.2}})
         after = self.svc.quote_plan({"data_gb": 5, "local_min": 100, "intl_min": 0})["quote"]["total"]
-        self.assertAlmostEqual(after - before, 3.45)
+        self.assertAlmostEqual(after - before, -10.8)
         self.assertEqual(o["unit_economics"]["flexi_fee"], 9.2)
         with self.assertRaises(BadRequest):
             self.svc.update_rate_card({"values": {"topup_data_unl": 1}})
@@ -169,11 +216,11 @@ class ApiTest(unittest.TestCase):
         self.call("POST", "/api/demo/reset")
         spec = {"data_gb": 10, "local_min": 100, "intl_min": 0}
         status, q = self.call("POST", "/api/quote", {"spec": spec})
-        self.assertEqual((status, q["quote"]["total"]), (200, 61.75))
+        self.assertEqual((status, q["quote"]["total"]), (200, 47.0))
         status, out = self.call("POST", "/api/members/reem/subscribe", {"spec": spec})
         self.assertEqual(status, 200)
         status, inv = self.call("GET", "/api/invoices/" + out["invoice"]["number"])
-        self.assertEqual((status, inv["total"]), (200, 61.75))
+        self.assertEqual((status, inv["total"]), (200, 47.0))
 
     def test_errors(self):
         status, err = self.call("POST", "/api/quote", {"spec": {"data_gb": 7, "local_min": 33}})
@@ -184,6 +231,25 @@ class ApiTest(unittest.TestCase):
         self.assertIn(status, (405, 501))
         status, _ = self.call("POST", "/api/demo/advance", {"days": 0})
         self.assertEqual(status, 422)
+
+    def test_conversion_http_journey(self):
+        self.call("POST", "/api/demo/reset")
+        path = "/api/members/fahad/conversion"
+        status, options = self.call("GET", path)
+        self.assertEqual(status, 200)
+        self.assertIn("DATA_GENERAL", {item["id"] for item in options["sources"]})
+        body = {"sourceId": "DATA_GENERAL", "targetId": "DATA_SOCIAL", "units": 1000}
+        status, quoted = self.call("POST", path + "/quote", body)
+        self.assertEqual(status, 200)
+        status, converted = self.call("POST", path, {"quoteId": quoted["quoteId"]})
+        self.assertEqual(status, 200)
+        self.assertEqual(converted["conversion"], quoted["quote"])
+        sub = converted["account"]["subscription"]
+        self.assertEqual(sub["resources"][0]["conversion_units"], 1360)
+        self.assertEqual(sub["conversion_balances"][0]["service"], "DATA_SOCIAL")
+        self.assertEqual(self.call("POST", path, {"quoteId": quoted["quoteId"]}), (200, converted))
+        status, error = self.call("POST", path + "/quote", dict(body, units=10000))
+        self.assertEqual((status, error["error"]["code"]), (422, "INSUFFICIENT_REMAINING_ALLOWANCE"))
 
     def test_static_and_traversal(self):
         with urllib.request.urlopen(self.base + "/") as res:
