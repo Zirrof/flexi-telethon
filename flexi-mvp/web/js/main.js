@@ -12,7 +12,7 @@ const state = {
   mode: 'member',
   members: [],
   catalog: null,
-  memberId: 'khaled',
+  memberId: 'reem',
   account: null,
   tab: 'home',
   draft: null,
